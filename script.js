@@ -351,15 +351,7 @@ function playPenScratch(gainLevel = 0.04, freq = 1900) {
    GALLERY MINI SIGNATURE (INLINE IN HORIZONTAL RUNWAY QUOTE)
    ========================================================================== */
 function initSignatureAnimation() {
-  const miniCanvas = document.getElementById('galleryMiniSigCanvas');
-  if (miniCanvas) {
-    const miniRenderer = createSignatureCanvasRenderer(miniCanvas, {
-      inkHex: '#0e1524',
-      inkRgb: '14, 21, 36',
-      strokeScale: 1.35,
-    });
-    miniRenderer.setProgress(1);
-  }
+  // Hero scroll-driven signature runs directly via initHeroAnimations()
 }
 
 /* ==========================================================================
@@ -797,8 +789,8 @@ function initHeroAnimations() {
 
     curHeroP = heroSettled ? targetHeroP : curHeroP + (targetHeroP - curHeroP) * 0.14;
 
-    // 1. Shrinking White Background -> Centered Landscape Frame (scroll 0.02 -> 0.52)
-    const shrinkRaw = Math.max(0, Math.min(1, (curHeroP - 0.02) / 0.50));
+    // 1. Shrinking White Background -> Centered Landscape Frame (scroll 0.02 -> 0.56)
+    const shrinkRaw = Math.max(0, Math.min(1, (curHeroP - 0.02) / 0.54));
     const easedShrink = 1 - Math.pow(1 - shrinkRaw, 2.35);
     const bgMix = Math.max(0, Math.min(1, (shrinkRaw - 0.35) / 0.65));
 
@@ -853,9 +845,9 @@ function initHeroAnimations() {
       heroCenter.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
     }
 
-    // 5. Electric lime signature draws across centered landscape portrait (0.28 -> 0.90)
+    // 5. White calligraphic signature finishes in exact unison with frame lock (0.14 -> 0.56)
     if (sigRenderer) {
-      const sigP = Math.max(0, Math.min(1, (curHeroP - 0.28) / 0.62));
+      const sigP = Math.max(0, Math.min(1, (curHeroP - 0.14) / 0.42));
       if (Math.abs(sigP - lastSigP) > 0.0008) {
         lastSigP = sigP;
         sigRenderer.setProgress(sigP);
@@ -1230,14 +1222,14 @@ function initCertificatesShowcase() {
       imgEl.style.transform = `scale(${bgScale.toFixed(3)})`;
     }
     if (scrimEl) {
-      const darkAlpha = 0.28 + enterT * 0.58;
+      const darkAlpha = 0.32 + enterT * 0.64;
       scrimEl.style.opacity = darkAlpha.toFixed(3);
     }
 
     // 2. Z-depth far-to-near alternating Left/Right certificate stack
-    const startBase = 0.18;
-    const stepDelta = 0.102;
-    const spanDur = 0.25;
+    const startBase = 0.17;
+    const stepDelta = 0.135;
+    const spanDur = 0.28;
 
     let bestIdx = 0;
     let bestDist = 99;
@@ -1260,7 +1252,7 @@ function initCertificatesShowcase() {
         bestIdx = i;
       }
 
-      const scale = 0.14 + Math.pow(uRaw, 1.48) * 1.14;
+      const scale = 0.14 + Math.pow(uRaw, 0.96) * 1.28;
       const spread = 3.2 + 16.5 * smoothstep(0.08, 0.72, uRaw);
       const xVw = m.side * spread;
       const yVh = (1 - smoothstep(0.0, 0.55, uRaw)) * 2.5 - Math.max(0, uRaw - 0.6) * 6;
@@ -1284,7 +1276,7 @@ function initCertificatesShowcase() {
     }
 
     // 3. Screenshot 3: Right-to-left exit wipe into Contact
-    const curtainT = smoothstep(0.83, 0.985, curP);
+    const curtainT = smoothstep(0.79, 0.97, curP);
     if (curtainEl) {
       const curtainX = (1 - curtainT) * 102;
       curtainEl.style.transform = `translate3d(${curtainX.toFixed(2)}%, 0, 0)`;
@@ -1292,15 +1284,15 @@ function initCertificatesShowcase() {
 
     // Bottom caption visibility & sync
     if (capEl) {
-      const capIn = smoothstep(0.18, 0.28, curP);
-      const capOut = 1 - smoothstep(0.86, 0.96, curP);
+      const capIn = smoothstep(0.17, 0.26, curP);
+      const capOut = 1 - smoothstep(0.84, 0.94, curP);
       const capAlpha = capIn * capOut;
       capEl.style.opacity = capAlpha.toFixed(3);
       capEl.style.transform = `translate3d(-50%, ${((1 - capAlpha) * 12).toFixed(1)}px, 0)`;
     }
 
     if (capFillEl) {
-      const seqProg = Math.max(0, Math.min(1, (curP - 0.18) / 0.74));
+      const seqProg = Math.max(0, Math.min(1, (curP - 0.17) / 0.68));
       capFillEl.style.transform = `scaleX(${seqProg.toFixed(4)})`;
     }
 
@@ -1523,28 +1515,57 @@ function initExperienceTimelineProgress() {
   const timeline = document.getElementById('experienceTimeline');
   const line = document.getElementById('timelineProgressLine');
   const items = Array.from(document.querySelectorAll('.exp-item'));
+  const strip = document.getElementById('expYearDigitStrip');
+  const stepEl = document.getElementById('expYearStep');
+  const barFillEl = document.getElementById('expYearBarFill');
+  const captionEl = document.getElementById('expYearCaption');
+  const tickBtns = Array.from(document.querySelectorAll('#expYearTicks .year-tick'));
   if (!timeline || !line || !items.length) return;
+
+  const YEARS = ['2022', '2023', '2024', '2025', '2026'];
+  const CAPTIONS = {
+    '2022': 'Early teaching factory web and creative builds.',
+    '2023': 'UI/UX Design internship at Telkomsigma JeSiCa.',
+    '2024': 'Junior Fullstack & client delivery at Harvest Digital.',
+    '2025': 'Part-time clinic operations & university enrollment.',
+    '2026': 'Campus engineering teams, research & freelance builds.',
+  };
 
   let tlTop = 0;
   let tlSpan = 1;
-  let triggerY = window.innerHeight * 0.62;
+  let triggerY = window.innerHeight * 0.58;
   let itemTops = items.map(() => 0);
   let lastProgress = -1;
   const reachedState = items.map(() => null);
-  let ticking = false;
+  let curDigitPos = 0;
+  let targetDigitPos = 0;
+  let lastActiveYear = '';
+  let rafId = null;
 
   function measureTimeline() {
     const y = window.scrollY;
     const rect = timeline.getBoundingClientRect();
     tlTop = rect.top + y;
     tlSpan = Math.max(1, rect.height - 28);
-    triggerY = (window.innerHeight || 720) * 0.62;
+    triggerY = (window.innerHeight || 720) * 0.56;
     itemTops = items.map((item) => item.getBoundingClientRect().top + y);
     updateTimeline();
   }
 
+  function animateDigit() {
+    rafId = null;
+    const diff = targetDigitPos - curDigitPos;
+    const settled = Math.abs(diff) < 0.002;
+    curDigitPos = settled ? targetDigitPos : curDigitPos + diff * 0.16;
+    if (strip) {
+      strip.style.transform = `translate3d(0, ${(-curDigitPos * 0.94).toFixed(4)}em, 0)`;
+    }
+    if (!settled) {
+      rafId = requestAnimationFrame(animateDigit);
+    }
+  }
+
   function updateTimeline() {
-    ticking = false;
     const y = window.scrollY;
     const rectTop = tlTop - y;
     const progress = Math.max(0, Math.min(1, (triggerY - rectTop) / tlSpan));
@@ -1552,18 +1573,52 @@ function initExperienceTimelineProgress() {
       lastProgress = progress;
       line.style.transform = `scaleY(${progress.toFixed(4)})`;
     }
+
+    let activeYearIdx = 0;
     for (let i = 0; i < items.length; i += 1) {
       const reached = (itemTops[i] - y) <= triggerY;
       if (reached !== reachedState[i]) {
         reachedState[i] = reached;
         items[i].classList.toggle('is-reached', reached);
       }
+      if (reached) {
+        const yStr = items[i].dataset.year || '2022';
+        const idx = YEARS.indexOf(yStr);
+        if (idx >= 0) activeYearIdx = idx;
+      }
+    }
+
+    targetDigitPos = activeYearIdx;
+    if (!rafId && Math.abs(targetDigitPos - curDigitPos) >= 0.002) {
+      rafId = requestAnimationFrame(animateDigit);
+    }
+
+    const activeYear = YEARS[activeYearIdx];
+    if (activeYear !== lastActiveYear) {
+      lastActiveYear = activeYear;
+      if (stepEl) stepEl.textContent = `${String(activeYearIdx + 1).padStart(2, '0')} / 0${YEARS.length}`;
+      if (barFillEl) barFillEl.style.transform = `scaleX(${((activeYearIdx + 1) / YEARS.length).toFixed(3)})`;
+      if (captionEl) captionEl.textContent = CAPTIONS[activeYear] || '';
+      tickBtns.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tick === activeYear);
+      });
     }
   }
 
+  tickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const yr = btn.dataset.tick;
+      const firstMatch = items.find((it) => it.dataset.year === yr);
+      if (firstMatch) {
+        const top = Math.max(0, firstMatch.getBoundingClientRect().top + window.scrollY - 140);
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
   onLayoutMeasure(measureTimeline);
   window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(updateTimeline); ticking = true; }
+    requestAnimationFrame(updateTimeline);
   }, { passive: true });
 }
 
@@ -1875,6 +1930,7 @@ function initProjectFiltering() {
     btn.classList.add('active');
 
     const filter = btn.dataset.filter;
+    grid.classList.toggle('is-filtered', filter !== 'all');
     grid.querySelectorAll('.project-card').forEach((card, idx) => {
       const cats = (card.dataset.category || '').split(' ');
       const show = filter === 'all' || cats.includes(filter);
@@ -2059,7 +2115,7 @@ function initLiveClock() {
     const h = String(now.getHours()).padStart(2, '0');
     const m = String(now.getMinutes()).padStart(2, '0');
     const s = String(now.getSeconds()).padStart(2, '0');
-    el.textContent = `Malang / Surabaya • ${h}:${m}:${s} WIB`;
+    el.textContent = `Malang • ${h}:${m}:${s} WIB`;
   }
   tick();
   setInterval(tick, 1000);
