@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lintang Muhammad Shiddiq — Web Developer & UI/UX Designer</title>
+  <meta name="description" content="Portfolio of Lintang Muhammad Shiddiq, Information Technology Education student at Universitas Brawijaya — UI/UX Designer, Web Developer, and Graphic Designer." />
+  <meta name="theme-color" content="#0f2459" />
+
+  <!-- Favicon Monogram SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1f4d'/%3E%3Ctext x='16' y='21' fill='%23e8eefc' font-family='sans-serif' font-size='14' font-weight='bold' text-anchor='middle'%3ELS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Instrument Serif (Lando Editorial), Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Right-Edge Section Telemetry Rail -->
+  <nav class="section-rail" id="sectionRail" aria-label="Section Navigation">
+    <a href="#hero"         class="rail-dot active" data-sec="hero"         data-label="00 Intro"><span>00</span></a>
+    <a href="#about"        class="rail-dot"        data-sec="about"        data-label="01 Profile"><span>01</span></a>
+    <a href="#gallery"      class="rail-dot"        data-sec="gallery"      data-label="02 Gallery"><span>02</span></a>
+    <a href="#socials"      class="rail-dot"        data-sec="socials"      data-label="03 Moments"><span>03</span></a>
+    <a href="#experience"   class="rail-dot"        data-sec="experience"   data-label="04 Experience"><span>04</span></a>
+    <a href="#achievements" class="rail-dot"        data-sec="achievements" data-label="05 Awards"><span>05</span></a>
+    <a href="#projects"     class="rail-dot"        data-sec="projects"     data-label="06 Projects"><span>06</span></a>
+    <a href="#certificates" class="rail-dot"        data-sec="certificates" data-label="07 Certificates"><span>07</span></a>
+    <a href="#contact"      class="rail-dot"        data-sec="contact"      data-label="08 Contact"><span>08</span></a>
+  </nav>
+
+  <!-- Spring-Lagged Floating Preview Card (Achievements) -->
+  <div class="ach-floating-preview" id="achFloatingPreview" aria-hidden="true">
+    <div class="ach-prev-top">
+      <span class="ach-prev-rank" id="achPrevRank">TOP 10</span>
+      <span class="ach-prev-scope" id="achPrevScope">National Level</span>
+    </div>
+    <h5 class="ach-prev-title" id="achPrevTitle">Award Title</h5>
+    <p class="ach-prev-desc" id="achPrevDesc">Brief summary...</p>
+  </div>
+
+  <!-- Interactive Global Living Topographic Contours + Ambient Particles -->
+  <canvas id="bgLivingTopoCanvas" class="bg-living-topo-canvas" aria-hidden="true"></canvas>
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       HEADER BAR (LANDO EDITORIAL TOP NAVIGATION)
+       ======================================================================== -->
+  <header class="site-header is-light-hero" id="header">
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="header-container">
+      <a href="#hero" class="brand-monogram" aria-label="Lintang Muhammad Shiddiq Home">
+        <div class="brand-stacked">
+          <span class="brand-top">LINTANG</span>
+          <span class="brand-bottom">SHIDDIQ</span>
+        </div>
+        <span class="brand-status"><span class="beacon"></span>Available</span>
+      </a>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#about"        class="nav-item">Profile</a>
+        <a href="#gallery"      class="nav-item">Gallery</a>
+        <a href="#experience"   class="nav-item">Experience</a>
+        <a href="#achievements" class="nav-item">Awards</a>
+        <a href="#projects"     class="nav-item">Projects</a>
+        <a href="#certificates" class="nav-item">Certificates</a>
+        <a href="#contact"      class="nav-item">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger-btn" id="openCmdBtn" title="Open Quick Menu (Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          <kbd class="cmd-shortcut">⌘K</kbd>
+        </button>
+
+        <a href="#contact" class="btn btn-lime magnetic-btn">
+          <span>CONTACT</span>
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================================================
+         LANDO HERO: WHITE OPENING STATE (GAMBAR 1) -> OLIVE ZOOM-OUT & SIGNATURE (GAMBAR 2)
+         ====================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-sticky-stage is-light-phase" id="heroStickyStage">
+
+        <!-- Outer Dark Olive Topographic Canvas (Revealed around shrinking white portal on scroll) -->
+        <canvas class="hero-topo-canvas hero-topo-dark" id="heroTopoDarkCanvas" aria-hidden="true"></canvas>
+
+        <!-- Dual Giant Kinetic Billboard Rows (Glides behind shrinking landscape card on scroll) -->
+        <div class="hero-marquee-wrap" id="heroMarqueeParallax" aria-hidden="true">
+          <div class="hero-marquee-row row-serif">
+            <div class="hero-marquee-track" id="heroMarqueeTrack1">
+              <div class="hero-marquee-inner">
+                <span>UI/UX DESIGNER</span><span class="ms">•</span>
+                <span>WEB DEVELOPER</span><span class="ms">•</span>
+                <span>GRAPHIC DESIGN</span><span class="ms">•</span>
+                <span>UI/UX DESIGNER</span><span class="ms">•</span>
+                <span>WEB DEVELOPER</span><span class="ms">•</span>
+                <span>GRAPHIC DESIGN</span><span class="ms">•</span>
+              </div>
+              <div class="hero-marquee-inner">
+                <span>UI/UX DESIGNER</span><span class="ms">•</span>
+                <span>WEB DEVELOPER</span><span class="ms">•</span>
+                <span>GRAPHIC DESIGN</span><span class="ms">•</span>
+                <span>UI/UX DESIGNER</span><span class="ms">•</span>
+                <span>WEB DEVELOPER</span><span class="ms">•</span>
+                <span>GRAPHIC DESIGN</span><span class="ms">•</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-marquee-row row-sans">
+            <div class="hero-marquee-track" id="heroMarqueeTrack2">
+              <div class="hero-marquee-inner">
+                <span>LINTANG SHIDDIQ</span><span class="ms">•</span>
+                <span>UNIVERSITAS BRAWIJAYA</span><span class="ms">•</span>
+                <span>TELKOMSIGMA INTERN</span><span class="ms">•</span>
+                <span>LINTANG SHIDDIQ</span><span class="ms">•</span>
+                <span>UNIVERSITAS BRAWIJAYA</span><span class="ms">•</span>
+                <span>TELKOMSIGMA INTERN</span><span class="ms">•</span>
+              </div>
+              <div class="hero-marquee-inner">
+                <span>LINTANG SHIDDIQ</span><span class="ms">•</span>
+                <span>UNIVERSITAS BRAWIJAYA</span><span class="ms">•</span>
+                <span>TELKOMSIGMA INTERN</span><span class="ms">•</span>
+                <span>LINTANG SHIDDIQ</span><span class="ms">•</span>
+                <span>UNIVERSITAS BRAWIJAYA</span><span class="ms">•</span>
+                <span>TELKOMSIGMA INTERN</span><span class="ms">•</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shrinking White Portal Layer: Starts Fullscreen White -> Smoothly Shrinks Into Centered Landscape Frame -->
+        <div class="hero-portal-layer" id="heroPortalLayer">
+          <canvas class="hero-topo-canvas hero-topo-light" id="heroTopoCanvas" aria-hidden="true"></canvas>
+          <div class="hero-center-stage" id="heroVisualParallax">
+            <div class="hero-photo-frame" id="heroPhotoFrame">
+              <img src="assets/web/hero-pasfoto.webp" alt="Lintang Muhammad Shiddiq" class="hero-photo" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Electric Lime Signature Canvas (Draws freely across and beyond shrinking landscape frame) -->
+        <canvas id="sigCanvas" class="hero-zoom-sig-canvas" aria-label="Signature of Lintang Muhammad Shiddiq"></canvas>
+
+        <!-- Bottom-Left White-Screen Spec Card (inspired by Lando Gambar 1) -->
+        <aside class="hero-opening-meta" id="heroOpeningMeta" aria-label="Academic Summary">
+          <span class="meta-cap">EDUCATION</span>
+          <div class="meta-crest">UB</div>
+          <strong class="meta-place">FILKOM UB</strong>
+          <div class="meta-rule"></div>
+          <span class="meta-role">UI/UX &amp; WEB DEV<br/>SINCE 2022</span>
+        </aside>
+
+        <!-- Top Center Emblem Badge -->
+        <div class="hero-top-emblem" id="heroTopEmblem">
+          <div class="emblem-mark">LS</div>
+          <span class="emblem-sub">LINTANG SHIDDIQ PORTFOLIO</span>
+        </div>
+
+        <!-- Bottom Info & Stats Telemetry -->
+        <div class="hero-caption-bar">
+          <div class="hero-caption-left">
+            <span class="hero-caption-label">Lintang Muhammad Shiddiq</span>
+            <span class="hero-caption-sub" id="liveClock">Malang / Surabaya • --:--:-- WIB</span>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="7" data-suffix="+">7+</span>
+              <span class="hero-stat-lbl">Awards</span>
+            </div>
+            <div class="hero-stat-sep"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="5" data-suffix="+">5+</span>
+              <span class="hero-stat-lbl">Experience</span>
+            </div>
+            <div class="hero-stat-sep"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="10" data-suffix="+">10+</span>
+              <span class="hero-stat-lbl">Projects</span>
+            </div>
+          </div>
+
+          <div class="hero-caption-right">
+            <a href="#about" class="btn btn-outline-light magnetic-btn">
+              <span>Scroll ↓</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         01 // ABOUT — EDITORIAL STATEMENT & PROFILE SUMMARY
+         ====================================================================== -->
+    <section id="about" class="section about-section" data-theme="dark">
+      <div class="container">
+        <div class="about-editorial-manifesto reveal">
+          <span class="manifesto-badge">INFORMATION TECHNOLOGY EDUCATION • FILKOM UB</span>
+          <h2 class="manifesto-display">
+            <em>CONNECTING</em> DESIGN,<br />
+            USER <em>CLARITY</em>,<br />
+            AND CLEAN <em>WEB EXECUTION</em>.
+          </h2>
+        </div>
+
+        <div class="about-editorial-grid">
+          <div class="about-left reveal">
+            <span class="section-tag">01 // PROFILE</span>
+            <h2 class="about-headline">
+              Practical <em>user-centered design</em>,<br />
+              backed by clean web builds.
+            </h2>
+            <p class="about-bio">
+              Hi, I'm <strong>Lintang Muhammad Shiddiq</strong>, an <strong>Information Technology Education student at Universitas Brawijaya</strong> (2025–2029) with a vocational background in <strong>Software Engineering from SMK Telkom Malang</strong>.
+            </p>
+            <p class="about-bio">
+              I focus on shipping digital products that people can use clearly and reliably. My work spans a UI/UX Designer internship at <strong>Telkomsigma</strong>, part-time Junior Fullstack Developer at <strong>Harvest Digital Indonesia</strong>, and campus product teams at <strong>Raion Community</strong>.
+            </p>
+            <div class="about-cta-row">
+              <a href="#experience" class="btn btn-lime magnetic-btn">View Experience</a>
+              <a href="mailto:lintangmuhammadshiddiq@gmail.com" class="btn btn-outline-light magnetic-btn">Send Email</a>
+              <button type="button" class="btn btn-ghost copy-email-btn" data-email="lintangmuhammadshiddiq@gmail.com">
+                <span class="copy-text">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <!-- Education & Certifications Cards -->
+            <div class="about-cards-stack">
+              <div class="about-card spotlight-card reveal delay-1">
+                <div class="card-meta-row">
+                  <span class="card-eyebrow">Formal Education</span>
+                  <span class="card-chip">Active</span>
+                </div>
+                <div class="edu-row">
+                  <div>
+                    <strong>Universitas Brawijaya (FILKOM UB)</strong>
+                    <span>B.Ed. in Information Technology Education</span>
+                  </div>
+                  <span class="edu-year">2025–2029</span>
+                </div>
+                <div class="edu-divider"></div>
+                <div class="edu-row">
+                  <div>
+                    <strong>SMK Telkom Malang</strong>
+                    <span>Software Engineering (RPL)</span>
+                  </div>
+                  <span class="edu-year">2021–2024</span>
+                </div>
+              </div>
+
+              <div class="about-card spotlight-card reveal delay-2">
+                <div class="card-meta-row">
+                  <span class="card-eyebrow">Official Competency Certifications</span>
+                </div>
+                <div class="cert-mini-list">
+                  <div class="cert-mini-item">
+                    <span class="cert-icon-sm">🏅</span>
+                    <div>
+                      <strong>Junior Graphic Designer</strong>
+                      <span>National Professional Certification Agency (BNSP)</span>
+                    </div>
+                  </div>
+                  <div class="cert-mini-item">
+                    <span class="cert-icon-sm">📜</span>
+                    <div>
+                      <strong>Competency in Node.js &amp; React.js</strong>
+                      <span>DOT Indonesia</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-card spotlight-card reveal delay-3">
+                <div class="card-meta-row">
+                  <span class="card-eyebrow">Core Focus Areas</span>
+                </div>
+                <div class="cert-mini-list">
+                  <div class="cert-mini-item">
+                    <span class="cert-icon-sm">✦</span>
+                    <div>
+                      <strong>UI/UX Design</strong>
+                      <span>Wireframing, Figma prototyping &amp; user flows</span>
+                    </div>
+                  </div>
+                  <div class="cert-mini-item">
+                    <span class="cert-icon-sm">⚛</span>
+                    <div>
+                      <strong>Web Development</strong>
+                      <span>HTML, CSS, JS, React/Next.js, Node.js &amp; MySQL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREENSHOT 2: HORIZONTAL SCROLL RUNWAY GALLERY (SCROLL TURUN = GERAK KANAN KE KIRI)
+         ====================================================================== -->
+    <section id="gallery" class="gallery-runway-section" data-theme="light" aria-label="Travel and Achievements Gallery">
+      <div class="gallery-sticky-stage" id="galleryStickyStage">
+
+        <!-- Fixed / Floating Editorial Quote + Inline Mini Sig -->
+        <div class="gallery-editorial-overlay">
+          <span class="section-tag">02 // GALLERY &amp; MOMENTS</span>
+          <blockquote class="gallery-quote">
+            It doesn't matter <em>where</em> you start,<br />
+            it's <em>how</em> you progress from there.
+          </blockquote>
+          <div class="gallery-mini-sig-wrap">
+            <canvas id="galleryMiniSigCanvas" class="signature-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- Horizontal Track: Moves Smoothly Right-to-Left as User Scrolls Vertically -->
+        <div class="gallery-horizontal-track" id="galleryHorizontalTrack">
+
+          <!-- Card 1 (Top-left start) -->
+          <figure class="h-card h-pos-1">
+            <figcaption class="h-caption">MALANG, 2024</figcaption>
+            <div class="h-photo-wrap h-portrait-tall">
+              <img src="assets/web/gallery-malang.webp" alt="Outdoor portrait of Lintang in Malang" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 2 -->
+          <figure class="h-card h-pos-2">
+            <figcaption class="h-caption">GARUDA SPARK HUB, 2026</figcaption>
+            <div class="h-photo-wrap h-square">
+              <img src="assets/web/gallery-garuda-hub.webp" alt="Garuda Spark Innovation Hub Kemkomdigi" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 3 -->
+          <figure class="h-card h-pos-3 h-featured">
+            <figcaption class="h-caption">SHARE UNPAD — 2ND PLACE WINNER</figcaption>
+            <div class="h-photo-wrap h-hero-feature">
+              <img src="assets/web/gallery-share-unpad.webp" alt="2nd Place Business Case ShARE UNPAD" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 4 -->
+          <figure class="h-card h-pos-4">
+            <figcaption class="h-caption">KEMKOMDIGI RI, 2026</figcaption>
+            <div class="h-photo-wrap h-portrait-sm">
+              <img src="assets/web/gallery-kemkomdigi.webp" alt="Local Champions Garuda Spark" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 5 -->
+          <figure class="h-card h-pos-5">
+            <figcaption class="h-caption">MEULABOH — 12TH UTU AWARDS</figcaption>
+            <div class="h-photo-wrap h-portrait-md">
+              <img src="assets/web/gallery-utu-solo.webp" alt="5th Place International UTU Awards" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 6 -->
+          <figure class="h-card h-pos-6 h-featured-wide">
+            <figcaption class="h-caption">INTERNATIONAL AWARD CEREMONY</figcaption>
+            <div class="h-photo-wrap h-landscape">
+              <img src="assets/web/gallery-utu-stage.webp" alt="UTU Awards International Stage Ceremony" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 7 -->
+          <figure class="h-card h-pos-7">
+            <figcaption class="h-caption">NALARA ACADEMY • FILKOM UB</figcaption>
+            <div class="h-photo-wrap h-portrait-md">
+              <img src="assets/web/gallery-nalara.webp" alt="FILKOM UB Appreciation Poster for Nalara Academy" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 8 -->
+          <figure class="h-card h-pos-8">
+            <figcaption class="h-caption">UB STUDIO, 2026</figcaption>
+            <div class="h-photo-wrap h-portrait-sm">
+              <img src="assets/web/gallery-ub-studio.webp" alt="Universitas Brawijaya Almamater Jacket Portrait" decoding="async" />
+            </div>
+          </figure>
+
+          <!-- Card 9 -->
+          <figure class="h-card h-pos-9">
+            <figcaption class="h-caption">SGE FILKOM UB • BUMI CAKRAWALA</figcaption>
+            <div class="h-photo-wrap h-portrait-tall">
+              <img src="assets/web/gallery-bumi-cakrawala.webp" alt="SGE FILKOM Universitas Brawijaya Team" decoding="async" />
+            </div>
+          </figure>
+
+        </div>
+
+        <!-- Bottom-Right Runway Counter & Scroll Hint -->
+        <div class="gallery-hud">
+          <div class="gallery-hud-hint">SCROLL DOWN TO EXPLORE →</div>
+          <div class="gallery-hud-box">
+            <span class="gallery-hud-index" id="galleryHudIndex">01</span>
+            <span class="gallery-hud-sep">/</span>
+            <span class="gallery-hud-total">09</span>
+          </div>
+        </div>
+        <div class="gallery-progress-track" aria-hidden="true">
+          <div class="gallery-progress-fill" id="galleryProgressFill"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREENSHOT 3: LIGHT CREAM EDITORIAL FAN SPREAD
+         ====================================================================== -->
+    <section id="socials" class="fan-section" data-theme="light">
+      <div class="fan-header reveal">
+        <span class="fan-eyebrow">03 // DOCUMENTATION &amp; ACTIVITIES</span>
+        <h2 class="fan-title">
+          <span class="fan-title-sans">WORK HIGHLIGHTS</span>
+          <span class="fan-title-serif">&amp; Field Moments</span>
+        </h2>
+      </div>
+
+      <!-- 7-card Fan Arc -->
+      <div class="fan-cards-stage" id="fanCardsWrap">
+        <div class="fan-card fc-1" data-base-rot="-16" data-base-y="54" data-base-x="-480">
+          <div class="fan-card-inner">
+            <img src="assets/web/gallery-bumi-cakrawala.webp" alt="SGE FILKOM UB Team" decoding="async" />
+            <span class="fan-card-tag">SGE FILKOM UB</span>
+          </div>
+        </div>
+        <div class="fan-card fc-2" data-base-rot="-10" data-base-y="26" data-base-x="-320">
+          <div class="fan-card-inner">
+            <img src="assets/web/fan-live-pitch.webp" alt="Garuda Spark Presentation" decoding="async" />
+            <span class="fan-card-tag">LIVE PITCH</span>
+          </div>
+        </div>
+        <div class="fan-card fc-3" data-base-rot="-5" data-base-y="10" data-base-x="-160">
+          <div class="fan-card-inner">
+            <img src="assets/web/fan-casual.webp" alt="Lintang Outdoor" decoding="async" />
+            <span class="fan-card-tag">MALANG</span>
+          </div>
+        </div>
+        <div class="fan-card fc-4 fc-center" data-base-rot="0" data-base-y="0" data-base-x="0">
+          <div class="fan-card-inner">
+            <img src="assets/web/gallery-utu-solo.webp" alt="5th Place International UTU Awards" decoding="async" />
+            <span class="fan-card-tag">UTU AWARDS '26</span>
+          </div>
+        </div>
+        <div class="fan-card fc-5" data-base-rot="5" data-base-y="10" data-base-x="160">
+          <div class="fan-card-inner">
+            <img src="assets/web/gallery-kemkomdigi.webp" alt="Garuda Spark Kemkomdigi" decoding="async" />
+            <span class="fan-card-tag">KEMKOMDIGI</span>
+          </div>
+        </div>
+        <div class="fan-card fc-6" data-base-rot="10" data-base-y="26" data-base-x="320">
+          <div class="fan-card-inner">
+            <img src="assets/web/fan-team.webp" alt="Competition Team" decoding="async" />
+            <span class="fan-card-tag">COMPETITION TEAM</span>
+          </div>
+        </div>
+        <div class="fan-card fc-7" data-base-rot="16" data-base-y="54" data-base-x="480">
+          <div class="fan-card-inner">
+            <img src="assets/web/gallery-share-unpad.webp" alt="2nd Place ShARE UNPAD" decoding="async" />
+            <span class="fan-card-tag">SHARE UNPAD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-footer-links reveal delay-1">
+        <a href="https://www.linkedin.com/in/lintang-muhammad-shiddiq" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark magnetic-btn">LinkedIn ↗</a>
+        <a href="#projects" class="btn btn-lime magnetic-btn">View Project Portfolio</a>
+      </div>
+    </section>
+
+    <!-- VELOCITY-REACTIVE KINETIC STRIP -->
+    <div class="kinetic-marquee" id="kineticMarquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-content">
+          <span>HANDS-ON EXPERIENCE</span><span class="m-sep">✦</span>
+          <span class="m-outline">TELKOMSIGMA INTERN</span><span class="m-sep">✦</span>
+          <span>HARVEST DIGITAL</span><span class="m-sep">✦</span>
+          <span class="m-outline">NALARA ACADEMY CTO</span><span class="m-sep">✦</span>
+          <span>RAION COMMUNITY</span><span class="m-sep">✦</span>
+          <span class="m-outline">7+ COMPETITION AWARDS</span><span class="m-sep">✦</span>
+        </div>
+        <div class="marquee-content">
+          <span>HANDS-ON EXPERIENCE</span><span class="m-sep">✦</span>
+          <span class="m-outline">TELKOMSIGMA INTERN</span><span class="m-sep">✦</span>
+          <span>HARVEST DIGITAL</span><span class="m-sep">✦</span>
+          <span class="m-outline">NALARA ACADEMY CTO</span><span class="m-sep">✦</span>
+          <span>RAION COMMUNITY</span><span class="m-sep">✦</span>
+          <span class="m-outline">7+ COMPETITION AWARDS</span><span class="m-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         04 // EXPERIENCE SECTION (LIVE TIMELINE SPINE)
+         ====================================================================== -->
+    <section id="experience" class="section exp-section" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // REAL EXPERIENCE</span>
+          <h2 class="section-title">Work &amp; Organizational Experience</h2>
+          <p class="section-subtitle">Practical work across internships, clinic operations, campus organizations, and student product teams.</p>
+        </div>
+
+        <div class="experience-timeline" id="experienceTimeline">
+          <div class="timeline-progress-line" id="timelineProgressLine" aria-hidden="true"></div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Freelance Web Developer</span>
+                <span class="exp-badge current">Active</span>
+                <span class="exp-period">Jul 2026 — Present</span>
+              </div>
+              <div class="exp-org">Self-Employed &bull; Remote</div>
+              <p class="exp-summary">Building client websites tailored to practical requirements, covering responsive frontend interfaces and core backend setup.</p>
+              <div class="exp-deliverables">
+                <span>✓ Responsive layouts across desktop and mobile screens</span>
+                <span>✓ Feature implementation and functional testing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Chief Technology Officer (CTO)</span>
+                <span class="exp-badge current">Tech Team</span>
+                <span class="exp-period">Jun 2026 — Present</span>
+              </div>
+              <div class="exp-org">Nalara Academy</div>
+              <p class="exp-summary">Supporting the team's technical needs while actively contributing as a developer to build and maintain our web platform.</p>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Administrative &amp; Creative Support</span>
+                <span class="exp-period">Sep 2025 — Present</span>
+              </div>
+              <div class="exp-org">Klinik Populer Surabaya (Part Time)</div>
+              <p class="exp-summary">Organizing and formatting operational clinic documents alongside preparing PowerPoint presentations and promotional banners.</p>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Junior Fullstack Dev &amp; Assistant Manager</span>
+                <span class="exp-period">Jul 2024 — Jul 2025</span>
+              </div>
+              <div class="exp-org">Harvest Digital Indonesia (Part Time)</div>
+              <p class="exp-summary">Developed internal web tools and client projects shaped by day-to-day field needs:</p>
+              <div class="exp-deliverables">
+                <span>✓ <strong>SIBP:</strong> UI/UX design and web system for agricultural aid distribution</span>
+                <span>✓ <strong>SITUTI:</strong> Client requirement discussions for horticulture commodity workflows</span>
+                <span>✓ <strong>Internal Systems:</strong> Staff attendance, employee records, &amp; basic financial recaps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">UI/UX Designer (Internship)</span>
+                <span class="exp-period">Nov 2023 — Apr 2024</span>
+              </div>
+              <div class="exp-org">Telkomsigma JeSiCa (PT Sigma Cipta Caraka)</div>
+              <p class="exp-summary">Contributed directly to interface design for enterprise digital products:</p>
+              <div class="exp-deliverables">
+                <span>✓ <strong>MONARA:</strong> Infrastructure monitoring dashboard UI for Telkom Indonesia</span>
+                <span>✓ <strong>Utilization Report:</strong> Cleaner system utilization reporting interface</span>
+                <span>✓ <strong>DIGEST:</strong> Digital guestbook user flow for schools</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">UI/UX Designer &amp; Resource Development</span>
+                <span class="exp-period">Feb 2026 — Present</span>
+              </div>
+              <div class="exp-org">Raion Community &bull; FILKOM Universitas Brawijaya</div>
+              <p class="exp-summary">Designing wireframes and prototypes for team products. Served as <strong>Project Officer for Raion Explore</strong> (Oct 2026) and <strong>UI/UX Judge at Raion Academy</strong> (Nov 2026).</p>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">AI Researcher Assistant</span>
+                <span class="exp-period">Apr 2026 — Present</span>
+              </div>
+              <div class="exp-org">Forum Research Group (FRG-UB)</div>
+              <p class="exp-summary">Assisted in drafting AI and IoT research proposals for water quality monitoring and catfish pond aquaculture management.</p>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Frontend Developer</span>
+                <span class="exp-period">Feb 2026 — Dec 2026</span>
+              </div>
+              <div class="exp-org">SGE FILKOM Universitas Brawijaya</div>
+              <p class="exp-summary">Developed responsive frontend views for the SGE FILKOM website and the student achievement tracking portal (SIMAPRES).</p>
+            </div>
+          </div>
+
+          <div class="exp-item spotlight-card reveal">
+            <div class="exp-timeline-node"><div class="node-ring"></div></div>
+            <div class="exp-content">
+              <div class="exp-meta">
+                <span class="exp-role">Graphic Designer</span>
+                <span class="exp-period">Jul 2022 — Feb 2023</span>
+              </div>
+              <div class="exp-org">Sidigs (Teaching Factory)</div>
+              <p class="exp-summary">Designed Instagram feed visuals and social media promotional assets alongside the content team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05 // ACHIEVEMENTS SECTION (FLOATING SPRING PREVIEW)
+         ====================================================================== -->
+    <section id="achievements" class="section achievements-section" data-theme="light">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // ACHIEVEMENTS &amp; AWARDS</span>
+          <h2 class="section-title">Awards &amp; Competitions</h2>
+          <p class="section-subtitle">Competition results from hackathons, business cases, international startup pitches, and national essays.</p>
+        </div>
+
+        <div class="achievements-list" id="achievementsList">
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="TOP 10"
+               data-ach-scope="National Level • Kemkomdigi RI"
+               data-ach-title="Local Champions Garuda Spark Ecosystem Catalyst"
+               data-ach-detail="Selected among the Top 10 digital innovators in the national program held by the Ministry of Communication and Digital Affairs (Indonesia).">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge highlight">Top 10</div>
+            <div class="ach-info">
+              <h4 class="ach-title">Local Champions Garuda Spark Ecosystem Catalyst</h4>
+              <p class="ach-org">Ministry of Communication and Digital Affairs (Kemkomdigi RI)</p>
+            </div>
+            <div class="ach-tag">National Level</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="🏆 WINNER"
+               data-ach-scope="Hackathon • FILKOM UB"
+               data-ach-title="Winner of Best Implementation — Raion HackJam 2026"
+               data-ach-detail="Awarded Best Implementation for KAWAL.Z, a location-based community safety reporting web app.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge podium">🏆 Winner</div>
+            <div class="ach-info">
+              <h4 class="ach-title">Winner of Best Implementation — Raion HackJam 2026</h4>
+              <p class="ach-org">Raion Community &bull; FILKOM Universitas Brawijaya (KAWAL.Z Project)</p>
+            </div>
+            <div class="ach-tag">Hackathon</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="🥇 1ST PLACE"
+               data-ach-scope="National Essay • Udayana Univ."
+               data-ach-title="1st Place — Foodtech Creative Competition National Essay"
+               data-ach-detail="First place in a national creative essay competition presenting a sustainable food technology concept.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge podium">🥇 1st Place</div>
+            <div class="ach-info">
+              <h4 class="ach-title">1st Place — Foodtech Creative Competition National Essay</h4>
+              <p class="ach-org">Universitas Udayana</p>
+            </div>
+            <div class="ach-tag">National Essay</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="🥈 2ND PLACE"
+               data-ach-scope="Business Case • ShARE UNPAD"
+               data-ach-title="2nd Place — Business Case Competition"
+               data-ach-detail="Earned second place for business case analysis and digital implementation strategy.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge">🥈 2nd Place</div>
+            <div class="ach-info">
+              <h4 class="ach-title">2nd Place — Business Case Competition</h4>
+              <p class="ach-org">ShARE Universitas Padjadjaran (UNPAD)</p>
+            </div>
+            <div class="ach-tag">Business Case</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="🎖️ 5TH PLACE"
+               data-ach-scope="International • Teuku Umar Univ."
+               data-ach-title="5th Place — The 12th UTU Awards International Startup Business"
+               data-ach-detail="Placed 5th in an international student startup business competition with a validated digital product concept.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge">🎖️ 5th Place</div>
+            <div class="ach-info">
+              <h4 class="ach-title">5th Place — The 12th UTU Awards International Startup Business</h4>
+              <p class="ach-org">Universitas Teuku Umar</p>
+            </div>
+            <div class="ach-tag">International</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="TOP 5"
+               data-ach-scope="Ideathon ODYSSEY 2026 • CIMSA USU"
+               data-ach-title="Top 5 Finalist — Ideathon ODYSSEY 2026"
+               data-ach-detail="Top 5 finalist in health and community empowerment ideation with an accessible digital concept.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge">Top 5</div>
+            <div class="ach-info">
+              <h4 class="ach-title">Top 5 Finalist — Ideathon ODYSSEY 2026</h4>
+              <p class="ach-org">CIMSA Universitas Sumatera Utara</p>
+            </div>
+            <div class="ach-tag">Ideathon</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="achievement-row spotlight-card reveal"
+               data-ach-rank="TOP 5"
+               data-ach-scope="Social Innovation • SCROP CIMSA"
+               data-ach-title="Top 5 Finalist — Ideathon Competition"
+               data-ach-detail="Top 5 finalist in a national social innovation ideathon with an app-based community prototype.">
+            <div class="ach-row-progress"></div>
+            <div class="ach-badge">Top 5</div>
+            <div class="ach-info">
+              <h4 class="ach-title">Top 5 Finalist — Ideathon Competition</h4>
+              <p class="ach-org">SCROP CIMSA</p>
+            </div>
+            <div class="ach-tag">Social Impact</div>
+            <span class="ach-arrow" aria-hidden="true">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06 // SELECTED PROJECTS
+         ====================================================================== -->
+    <section id="projects" class="section projects-section" data-theme="light">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-tag">06 // PROJECT PORTFOLIO</span>
+            <h2 class="section-title">Selected Work</h2>
+            <p class="section-subtitle">A selection of web platforms, monitoring dashboards, and competition builds.</p>
+          </div>
+
+          <div class="filter-tabs" id="projectFilters">
+            <button type="button" class="filter-tab active" data-filter="all">All (8)</button>
+            <button type="button" class="filter-tab" data-filter="uiux">UI/UX</button>
+            <button type="button" class="filter-tab" data-filter="fullstack">Web Dev</button>
+            <button type="button" class="filter-tab" data-filter="research">Research</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card spotlight-card reveal" data-category="uiux" data-project-id="monara">
+            <div class="project-header">
+              <span class="project-client">Telkomsigma JeSiCa</span>
+              <span class="project-year">2023–2024</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">MONARA — Infrastructure Monitoring Dashboard</h3>
+              <p class="project-summary">Designed the monitoring dashboard UI for Telkom Indonesia's infrastructure during peak holiday traffic so server statuses stay easy to track.</p>
+              <div class="project-highlights">
+                <div class="highlight-chip">Monitoring</div>
+                <div class="highlight-chip">Telkom Indonesia</div>
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>UI/UX</span><span>Figma</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="monara"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="fullstack uiux" data-project-id="sibp">
+            <div class="project-header">
+              <span class="project-client">Harvest Digital Indonesia</span>
+              <span class="project-year">2024–2025</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SIBP — Agricultural Aid Information System</h3>
+              <p class="project-summary">Agricultural aid distribution platform. Contributed to UI/UX design and web implementation to keep distribution records organized.</p>
+              <div class="project-highlights">
+                <div class="highlight-chip">Aid Records</div>
+                <div class="highlight-chip">Multi Role</div>
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>Web Dev</span><span>Node.js</span><span>MySQL</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="sibp"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="fullstack uiux" data-project-id="kawalz">
+            <div class="project-header">
+              <span class="project-client">Raion HackJam 2026</span>
+              <span class="project-badge-award">🏆 Best Implementation</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">KAWAL.Z — Community Safety &amp; Reporting App</h3>
+              <p class="project-summary">Best Implementation winner at Raion HackJam. Combines straightforward incident reporting with location mapping for local residents.</p>
+              <div class="project-highlights">
+                <div class="highlight-chip">HackJam Winner</div>
+                <div class="highlight-chip">Location Map</div>
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>React</span><span>Node.js</span><span>UI/UX</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="kawalz"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="fullstack uiux" data-project-id="situti">
+            <div class="project-header">
+              <span class="project-client">Harvest Digital Indonesia</span>
+              <span class="project-year">2024–2025</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SITUTI — Horticulture Commodity System</h3>
+              <p class="project-summary">Worked directly with clients to map system requirements and user flows for horticulture crop reporting.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>UI/UX</span><span>Web System</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="situti"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="fullstack" data-project-id="harvest-system">
+            <div class="project-header">
+              <span class="project-client">Harvest Digital Indonesia</span>
+              <span class="project-year">2024–2025</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Internal Attendance &amp; Company Recap Portal</h3>
+              <p class="project-summary">Internal web portal for daily staff attendance, employee record keeping, and straightforward financial summaries.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>Express.js</span><span>MySQL</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="harvest-system"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="fullstack" data-project-id="sge-filkom">
+            <div class="project-header">
+              <span class="project-client">FILKOM Universitas Brawijaya</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SGE Web &amp; SIMAPRES FILKOM UB</h3>
+              <p class="project-summary">Developed responsive web views for the SGE portal alongside the student achievement tracking portal (SIMAPRES).</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>Next.js</span><span>Tailwind CSS</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="sge-filkom"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="research" data-project-id="iot-aquaculture">
+            <div class="project-header">
+              <span class="project-client">Forum Research Group (FRG-UB)</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">IoT Catfish Pond Research Proposal</h3>
+              <p class="project-summary">Assisted in drafting the research concept and proposal combining IoT sensors and AI for aquaculture pond water monitoring.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>IoT</span><span>Research</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="iot-aquaculture"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="uiux" data-project-id="digest">
+            <div class="project-header">
+              <span class="project-client">Telkomsigma JeSiCa</span>
+              <span class="project-year">2023–2024</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">DIGEST &amp; System Utilization Report</h3>
+              <p class="project-summary">Designed a digital guestbook flow for schools (Digital Guest) along with a clearer interface for system utilization reports.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags"><span>UI/UX</span><span>Figma</span></div>
+              <button type="button" class="project-view-btn" data-open-modal="digest"><span>Details</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07 // CERTIFICATES & MILESTONES (SCROLL-DRIVEN DEPTH SHOWCASE)
+         ====================================================================== -->
+    <section id="certificates" class="cert-showcase-section" data-theme="light">
+      <div class="cert-sticky-stage" id="certStickyStage">
+        <!-- Studio White Intro (visible as main banner enters from right) -->
+        <div class="cert-intro-copy" id="certIntroCopy">
+          <span class="section-tag">07 // CERTIFICATES &amp; CREDENTIALS</span>
+          <h2 class="cert-intro-title">Verified Credentials &amp;<br /><em>Milestone Certificates</em></h2>
+          <p class="cert-intro-lead">National competency licenses and competition certificates, unfolding in depth as you scroll.</p>
+          <div class="cert-intro-meta">
+            <span>06 VERIFIED RECORDS</span>
+            <span class="dot">&bull;</span>
+            <span>BNSP &bull; DOT &bull; KEMKOMDIGI &bull; FILKOM UB</span>
+          </div>
+        </div>
+
+        <!-- Stage Backdrop: glides slowly from right to full screen + dark opacity scrim -->
+        <div class="cert-backdrop-panel" id="certBackdropPanel" aria-hidden="true">
+          <img src="assets/web/gallery-utu-stage.webp" alt="" class="cert-backdrop-img" decoding="async" />
+          <div class="cert-dark-scrim" id="certDarkScrim"></div>
+          <div class="cert-speed-lines" aria-hidden="true"></div>
+        </div>
+
+        <!-- Alternating Far-to-Near Certificate Stack (Left / Right) -->
+        <div class="cert-depth-stage" id="certDepthStage">
+          <!-- Card 1 (Left): BNSP Junior Graphic Designer -->
+          <article class="cert-card" data-side="-1" data-caption="BNSP RI &mdash; Junior Graphic Designer Competency (2024)">
+            <div class="cert-sheet cert-sheet-doc">
+              <div class="cert-doc-inner">
+                <div class="cert-doc-top">
+                  <span class="cert-doc-issuer">BNSP INDONESIA</span>
+                  <span class="cert-doc-year">2024</span>
+                </div>
+                <div class="cert-doc-seal" aria-hidden="true">BNSP</div>
+                <span class="cert-doc-kicker">OFFICIAL COMPETENCY CERTIFICATE</span>
+                <h3 class="cert-doc-title">Junior Graphic Designer</h3>
+                <p class="cert-doc-holder">Awarded to <strong>Lintang Muhammad Shiddiq</strong></p>
+                <div class="cert-doc-foot">
+                  <span>Visual Communication &amp; Brand Layout</span>
+                  <span>National Standard</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">CREDENTIAL 01</span>
+              <span class="cert-org">National Professional Certification Agency</span>
+            </div>
+          </article>
+
+          <!-- Card 2 (Right): DOT Indonesia Node.js & React.js -->
+          <article class="cert-card" data-side="1" data-caption="DOT Indonesia &mdash; Competency in Node.js &amp; React.js (2024)">
+            <div class="cert-sheet cert-sheet-doc cert-doc-tech">
+              <div class="cert-doc-inner">
+                <div class="cert-doc-top">
+                  <span class="cert-doc-issuer">DOT INDONESIA</span>
+                  <span class="cert-doc-year">2024</span>
+                </div>
+                <div class="cert-doc-seal" aria-hidden="true">JS</div>
+                <span class="cert-doc-kicker">INDUSTRY COMPETENCY CERTIFICATION</span>
+                <h3 class="cert-doc-title">Node.js &amp; React.js Engineering</h3>
+                <p class="cert-doc-holder">Awarded to <strong>Lintang Muhammad Shiddiq</strong></p>
+                <div class="cert-doc-foot">
+                  <span>REST APIs &bull; Component Architecture</span>
+                  <span>Verified Assessment</span>
+                </div>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">CREDENTIAL 02</span>
+              <span class="cert-org">DOT Indonesia</span>
+            </div>
+          </article>
+
+          <!-- Card 3 (Left): Garuda Spark Kemkomdigi -->
+          <article class="cert-card" data-side="-1" data-caption="Kemkomdigi RI &mdash; Local Champions Garuda Spark (2026)">
+            <div class="cert-sheet">
+              <div class="cert-photo-frame">
+                <img src="assets/web/gallery-kemkomdigi.webp" alt="Garuda Spark Kemkomdigi Certificate Moment" loading="lazy" decoding="async" />
+              </div>
+              <div class="cert-sheet-footer">
+                <span class="cert-sheet-title">Local Champions Garuda Spark</span>
+                <span class="cert-sheet-sub">Top 10 National Innovators &bull; Kemkomdigi RI</span>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">HONOR 03</span>
+              <span class="cert-org">Ministry of Communication &amp; Digital Affairs</span>
+            </div>
+          </article>
+
+          <!-- Card 4 (Right): ShARE UNPAD 2nd Place -->
+          <article class="cert-card" data-side="1" data-caption="ShARE UNPAD &mdash; 2nd Place Business Case Competition (2025)">
+            <div class="cert-sheet">
+              <div class="cert-photo-frame">
+                <img src="assets/web/gallery-share-unpad.webp" alt="2nd Place ShARE UNPAD Business Case Certificate" loading="lazy" decoding="async" />
+              </div>
+              <div class="cert-sheet-footer">
+                <span class="cert-sheet-title">2nd Place &mdash; Business Case</span>
+                <span class="cert-sheet-sub">Winner Certificate &bull; ShARE UNPAD</span>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">HONOR 04</span>
+              <span class="cert-org">Universitas Padjadjaran</span>
+            </div>
+          </article>
+
+          <!-- Card 5 (Left): UTU Awards 5th Place International -->
+          <article class="cert-card" data-side="-1" data-caption="The 12th UTU Awards &mdash; 5th Place International Startup Business (2026)">
+            <div class="cert-sheet">
+              <div class="cert-photo-frame">
+                <img src="assets/web/gallery-utu-solo.webp" alt="5th Place International UTU Awards Certificate" loading="lazy" decoding="async" />
+              </div>
+              <div class="cert-sheet-footer">
+                <span class="cert-sheet-title">5th Place International Startup</span>
+                <span class="cert-sheet-sub">The 12th UTU Awards &bull; Aceh</span>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">HONOR 05</span>
+              <span class="cert-org">Universitas Teuku Umar</span>
+            </div>
+          </article>
+
+          <!-- Card 6 (Right): Raion HackJam & Nalara FILKOM UB -->
+          <article class="cert-card" data-side="1" data-caption="FILKOM UB &mdash; Raion HackJam Best Implementation &amp; Recognition (2026)">
+            <div class="cert-sheet">
+              <div class="cert-photo-frame">
+                <img src="assets/web/gallery-nalara.webp" alt="FILKOM UB Appreciation and Hackathon Recognition" loading="lazy" decoding="async" />
+              </div>
+              <div class="cert-sheet-footer">
+                <span class="cert-sheet-title">Best Implementation &amp; Dean Appreciation</span>
+                <span class="cert-sheet-sub">Raion HackJam &amp; FILKOM UB</span>
+              </div>
+            </div>
+            <div class="cert-card-meta">
+              <span class="cert-badge">HONOR 06</span>
+              <span class="cert-org">FILKOM Universitas Brawijaya</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Caption & Step Bar -->
+        <div class="cert-bottom-caption" id="certBottomCaption">
+          <span class="cert-cap-step" id="certCapStep">01 / 06</span>
+          <p class="cert-cap-text" id="certCapText">BNSP RI &mdash; Junior Graphic Designer Competency (2024)</p>
+          <div class="cert-cap-progress" aria-hidden="true">
+            <div class="cert-cap-progress-fill" id="certCapFill"></div>
+          </div>
+        </div>
+
+        <!-- Right-to-Left Wipe Curtain transitioning cleanly into 08 Contact -->
+        <div class="cert-exit-curtain" id="certExitCurtain" aria-hidden="true">
+          <div class="cert-exit-inner">
+            <span class="section-tag">08 // NEXT CHAPTER</span>
+            <h3 class="cert-exit-heading">Ready to Build<br /><em>Something Real?</em></h3>
+            <p class="cert-exit-sub">Scroll into Contact to reach me directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08 // CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="section contact-section" data-theme="light">
+      <div class="container">
+        <div class="contact-card spotlight-card reveal">
+          <div class="contact-header">
+            <span class="section-tag">08 // GET IN TOUCH</span>
+            <h2 class="contact-title">Let's Connect &amp; Collaborate</h2>
+            <p class="contact-lead">Open to website projects, UI/UX design work, and team collaborations.</p>
+          </div>
+
+          <div class="contact-methods-grid">
+            <div class="c-method-box">
+              <div class="c-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+              <div class="c-method-text">
+                <span class="c-method-label">Primary Email</span>
+                <span class="c-method-val">lintangmuhammadshiddiq@gmail.com</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-lime copy-email-btn" data-email="lintangmuhammadshiddiq@gmail.com">
+                <span class="copy-text">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="c-method-box">
+              <div class="c-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+              <div class="c-method-text">
+                <span class="c-method-label">WhatsApp</span>
+                <span class="c-method-val">+62 857-2279-9091</span>
+              </div>
+              <a href="https://wa.me/6285722799091" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">Send Chat</a>
+            </div>
+
+            <div class="c-method-box">
+              <div class="c-method-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></div>
+              <div class="c-method-text">
+                <span class="c-method-label">LinkedIn</span>
+                <span class="c-method-val">Lintang Muhammad Shiddiq</span>
+              </div>
+              <a href="https://www.linkedin.com/in/lintang-muhammad-shiddiq" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">View Profile</a>
+            </div>
+          </div>
+
+          <div class="contact-footer-cta">
+            <a href="mailto:lintangmuhammadshiddiq@gmail.com?subject=Project%20Inquiry%20-%20Lintang%20Muhammad%20Shiddiq" class="btn btn-lime btn-lg magnetic-btn">
+              <span>Send Direct Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span class="footer-brand">Lintang Muhammad Shiddiq</span>
+        <span class="footer-copy">&copy; 2026 &bull; HTML, CSS &amp; Vanilla JavaScript.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#hero" class="back-to-top" id="backToTop">
+          <span>Back to Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <span class="modal-tag" id="modalTag">Project Details</span>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <div class="modal-meta" id="modalMeta">Client &bull; Role &bull; Period</div>
+        <div class="modal-description" id="modalDesc">Project summary...</div>
+        <div class="modal-highlights" id="modalHighlights"></div>
+        <div class="modal-stack" id="modalStack"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-light" id="modalDismissBtn">Close</button>
+        <a href="#contact" class="btn btn-lime" id="modalInquireBtn">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (CMD+K) -->
+  <div class="cmd-palette-backdrop" id="cmdPalette" aria-hidden="true">
+    <div class="cmd-palette-card" role="dialog" aria-modal="true">
+      <div class="cmd-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmdInput" placeholder="Type a section or search action..." autocomplete="off" />
+        <span class="cmd-esc-badge">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults">
+        <div class="cmd-group-title">Sections</div>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#hero"><span class="cmd-item-icon">⚡</span><span class="cmd-item-label">Home / Hero</span><span class="cmd-item-shortcut">00</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#about"><span class="cmd-item-icon">✦</span><span class="cmd-item-label">Profile &amp; Education</span><span class="cmd-item-shortcut">01</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#gallery"><span class="cmd-item-icon">🖼</span><span class="cmd-item-label">Horizontal Gallery</span><span class="cmd-item-shortcut">02</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#socials"><span class="cmd-item-icon">🃏</span><span class="cmd-item-label">Moments &amp; Highlights</span><span class="cmd-item-shortcut">03</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#experience"><span class="cmd-item-icon">💼</span><span class="cmd-item-label">Work Experience</span><span class="cmd-item-shortcut">04</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#achievements"><span class="cmd-item-icon">🏆</span><span class="cmd-item-label">Awards &amp; Competitions</span><span class="cmd-item-shortcut">05</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#projects"><span class="cmd-item-icon">📂</span><span class="cmd-item-label">Project Portfolio</span><span class="cmd-item-shortcut">06</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#certificates"><span class="cmd-item-icon">📜</span><span class="cmd-item-label">Certificates &amp; Credentials</span><span class="cmd-item-shortcut">07</span></button>
+        <button type="button" class="cmd-item" data-action="goto" data-target="#contact"><span class="cmd-item-icon">✉</span><span class="cmd-item-label">Contact &amp; Message</span><span class="cmd-item-shortcut">08</span></button>
+        <div class="cmd-group-title">Quick Actions</div>
+        <button type="button" class="cmd-item" data-action="draw-signature"><span class="cmd-item-icon">✍</span><span class="cmd-item-label">Replay Signature Animation</span><span class="cmd-item-shortcut">Sig</span></button>
+        <button type="button" class="cmd-item" data-action="copy-email"><span class="cmd-item-icon">📋</span><span class="cmd-item-label">Copy Email Address</span><span class="cmd-item-shortcut">Copy</span></button>
+        <button type="button" class="cmd-item" data-action="link" data-url="https://www.linkedin.com/in/lintang-muhammad-shiddiq"><span class="cmd-item-icon">↗</span><span class="cmd-item-label">Open LinkedIn Profile</span><span class="cmd-item-shortcut">Web</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notice" id="toastNotice" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span class="toast-msg" id="toastMsg">Notification</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
